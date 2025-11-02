@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Task Manager</title>
+  <link rel="stylesheet" href="./dist/style.css">
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 transition-colors duration-500">
+  <!-- Main container -->
+  <div class="max-w-4xl mx-auto p-4">
+    <!-- Header -->
+    <header class="text-center text-3xl font-bold text-gray-900 dark:text-white mb-8">
+      Smart Task Manager
+    </header>
+
+    <!-- Progress Summary Section -->
+    <div id="progress-summary" class="mb-6 p-4 bg-white dark:bg-gray-800 rounded shadow">
+      <div class="text-gray-900 dark:text-white font-semibold mb-2">
+        Task Progress
+      </div>
+      <div class="w-full bg-gray-200 rounded-full h-4 dark:bg-gray-700">
+        <div id="progress-bar" class="bg-green-500 h-4 rounded-full"></div>
+      </div>
+      <div id="progress-text" class="text-sm text-gray-700 dark:text-gray-300 mt-2">
+        0 of 0 tasks completed (0%)
+      </div>
+    </div>
+
+    <!-- Search and Filter Section -->
+    <div class="flex space-x-2 mb-6">
+      <input type="text" id="search-input" class="flex-1 p-2 border rounded" placeholder="Search tasks..." />
+
+      <!-- Priority Filter Dropdown -->
+      <label for="filter-select" class="sr-only">Filter by Priority</label>
+      <select id="filter-select" class="p-2 border rounded">
+        <option value="all">All Tasks</option>
+        <option value="low">Low Priority</option>
+        <option value="medium">Medium Priority</option>
+        <option value="high">High Priority</option>
+      </select>
+    </div>
+
+    <!-- Task List Section -->
+    <section id="task-list" class="space-y-4">
+      <!-- Task Input Section -->
+      <div id="task-input" class="flex space-x-2 mb-6">
+        <input type="text" id="task-input-field" class="flex-1 p-2 border rounded" placeholder="Enter your task..." />
+
+        <!-- Priority Dropdown -->
+        <label for="priority-select" class="sr-only">Task Priority</label>
+        <select id="priority-select" class="p-2 border rounded">
+          <option value="low">Low Priority</option>
+          <option value="medium">Medium Priority</option>
+          <option value="high">High Priority</option>
+        </select>
+
+        <!-- Deadline Input -->
+        <input type="date" id="deadline-input" class="p-2 border rounded" placeholder="Select deadline" />
+
+        <button id="add-task-btn" class="bg-blue-500 text-white p-2 rounded">Add Task</button>
+      </div>
+      
+      <!-- Task Display -->
+      <div id="tasks-container" class="space-y-4">
+        <!-- Tasks will be dynamically added here -->
+      </div>
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <footer class="text-center text-gray-500 dark:text-gray-300 mt-8">
+    &copy; 2025 Smart Task Manager
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

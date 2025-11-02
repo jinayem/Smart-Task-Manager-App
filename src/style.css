@@ -1,0 +1,69 @@
+/* Tailwind layers */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Your custom CSS using @apply */
+/* (Put components inside @layer so Tailwind orders them correctly) */
+@layer components {
+  /* Progress bar initial width */
+  #progress-bar {
+    /* not a Tailwind utility — plain CSS is fine */
+    width: 0%;
+  }
+
+  /* === Task Card Layout === */
+  .task-card {
+    /* grid: checkbox | content | remove */
+    @apply bg-white rounded shadow-md p-4 grid grid-cols-[auto,1fr,auto] gap-4 items-center;
+  }
+
+  /* Checkbox (center vertically) */
+  .task-checkbox {
+    @apply self-center; /* vertically center the checkbox */
+  }
+
+  /* Task Content column: allow it to shrink and stack items */
+  .task-content {
+    @apply flex flex-col space-y-1 min-w-0; /* min-w-0 is CRITICAL so 1fr can shrink */
+  }
+
+  /* Text: allow normal wrapping and force breaks inside very long words */
+  .task-text {
+    @apply text-gray-900 whitespace-normal break-words break-all min-w-0;
+    /* ensure consistent line-height so 1-line clamp looks right */
+    line-height: 1.5;
+  }
+
+  /* Collapsed: show only the first line and hide overflow */
+  .task-text.collapsed {
+    @apply line-clamp-1 overflow-hidden; /* shows exactly first line */
+    display: -webkit-box;                 /* required by line-clamp polyfill */
+    -webkit-box-orient: vertical;
+  }
+
+  /* Optional: tiny transition on card height for smoother feel */
+  .task-card {
+    @apply bg-white rounded shadow-md p-4 grid grid-cols-[auto,1fr,auto] gap-4 items-center;
+    transition: all 180ms ease;
+  }
+
+  /* Small meta labels */
+  .task-priority {
+    @apply text-sm text-gray-500;
+  }
+
+  .task-deadline {
+    @apply text-xs text-gray-400;
+  }
+
+  /* Remove Button: vertically center */
+  .btn-remove {
+    @apply bg-red-500 text-white px-2 py-1 rounded self-center;
+  }
+
+  /* Expand/Collapse toggle */
+  .btn-toggle {
+    @apply text-blue-500 text-sm underline cursor-pointer w-fit;
+  }
+}

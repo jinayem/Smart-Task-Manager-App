@@ -1,0 +1,36 @@
+# Node
+node_modules
+npm-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+.pnpm-debug.log*
+
+# Build Outputs
+dist/
+build/
+.DS_Store
+
+# IDE / Editor
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# OS
+Thumbs.db
+desktop.ini
+
+#Logs
+logs/
+*.log
+
+# Local env and secrets
+.env
+.env.local
+.env.*.local
+
+# Misc
+coverage/
